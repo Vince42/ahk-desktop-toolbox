@@ -1,0 +1,107 @@
+; =============================================================================
+; settings.ini.example - documented template of every available setting
+; =============================================================================
+; Copy this file to "settings.ini" beside Toolbox.ahk and uncomment what you
+; want to change. settings.ini is listed in .gitignore, so your own settings
+; stay local; this template is versioned.
+;
+; Every entry below is commented out and shows the built-in default, so a copy
+; of this file changes nothing until you edit it.
+;
+; Values are checked when they are read. A value that does not match the
+; pattern its setting expects falls back to the default shown here instead of
+; being used, so a typo cannot stop the script from starting.
+;
+; Each module under lib/modules declares its own settings; the sections below
+; mirror the tabs of the settings dialog, which is generated from those
+; declarations. Settings that are missing here do not exist.
+; =============================================================================
+
+[setting]
+
+; --- general (lib/App.ahk) ---------------------------------------------------
+; remind about running without administrator rights                   (0 / 1)
+;admin_run_check=1
+
+; --- explorer (lib/modules/Explorer.ahk) -------------------------------------
+; work on every open explorer window instead of the active one only    (0 / 1)
+;search_all_explorers=1
+; work on the selected items only, instead of the whole folder         (0 / 1)
+;selected_items_only=1
+; name of a newly created text file        (letters, digits, space, underscore)
+;txt_file_name=new
+; digits the counter behind that name is padded to             (whole number)
+;txt_file_number_padding=2
+; full path of the editor the editor hotkeys start          (empty = ask once)
+;default_text_editor=
+; context menu entry "open file location" is looked up with this pattern.
+; it must never be empty: an empty pattern matches every entry and the first
+; item of the menu would be invoked, whatever that happens to be
+;ofl_regex=i)(open\s+file\s+location|dateipfad\s+öffnen|speicherort\s+öffnen)
+; console background as an rgb triple, redefined through an OSC 4 sequence.
+; note that OSC uses the ANSI colour order, where 1 is red and 4 is blue
+;shell_background=00/00/3c
+;admin_shell_background=3c/00/00
+; the character the prompt ends with, so an elevated shell is obvious
+;shell_prompt_mark=$
+;admin_shell_prompt_mark=#
+
+; --- window manager (lib/modules/WindowManager.ahk) --------------------------
+; draw grid borders; input labels and status remain visible            (0 / 1)
+;show_slice_border=1
+; columns x rows, at most 99 cells; the settings dialog has a visual editor
+; both axes <= 3: one digit per cell, with the familiar numpad layout on 3x3
+; either axis > 3: two-digit codes for move, two two-digit codes for fit
+;slice_matrix=3x3
+; result/preview duration, milliseconds; incomplete input has no deadline
+;slice_show_timeout=2000
+; width of the grid lines in pixels                            (whole number)
+;slice_border_width=2
+; colour of the grid lines, #RRGGBB or #RRGGBBAA (AA: FF opaque ... 00 clear)
+;slice_border_color=#ffffff00
+; number pattern; a group of # is replaced by the complete padded cell code
+;slice_num_pattern=#
+;slice_num_color=yellow
+; font of the tile number. any installed font, resolved through the registry
+;slice_num_font=arial
+;slice_num_style=Bold
+;slice_num_size=50
+; the work area is shrunk by these margins before the grid is laid out
+;grid_margin_top=0
+;grid_margin_bottom=0
+;grid_margin_left=0
+;grid_margin_right=0
+; Win + Ctrl + NumpadDiv switches mode for the current session without saving.
+; The two settings buttons select the draft mode; Save settings persists it.
+; Win + NumpadDiv swaps width and height.
+;dimension_mode=window
+; fixed pixel presets; Win + Ctrl + NumpadAdd / NumpadSub steps width by width.
+; the smallest and biggest entries are the ends; the cycle does not wrap.
+;window_sizes=640x480, 640x800, 800x600, 800x1000, 1024x768, 1024x1280, 1280x720, 1280x960, 1600x900, 1600x1200, 1920x1080, 1920x1440
+; percentages of the work area of the monitor the window is on. 50% scales
+; width and height; 50%x80% sets each axis. Legacy 1280x80% also works.
+;screen_fractions=25%, 50%, 75%
+; legacy list: when the new keys are absent its entries are imported in memory
+; into the matching mode. This original key is preserved, never overwritten.
+;dimensions=25%, 50%, 75%
+; deprecated, preserved for compatibility; no longer limits grid input
+;resize_hotkey_timeout=5000
+; show the resulting size while cycling or swapping                   (0 / 1)
+;cycle_dim_show=1
+;cycle_dim_timeout=2000
+;cycle_dim_color=orange
+;cycle_dim_font=arial
+;cycle_dim_style=Bold
+;cycle_dim_size=50
+
+; --- archive manager (lib/modules/ArchiveManager.ahk) ------------------------
+; format new archives are created in
+;                    (zip / rar / 7z / xz / wim / tar / gzip / bzip2)
+;archive_extension=zip
+; what happens when the target archive already exists
+;                                     (ask / auto-numbering / overwrite)
+;archive_overwrite=ask
+; digits the auto numbering is padded to                       (whole number)
+;archive_number_padding=3
+; extensions routed to WinRAR for extraction (literal legacy default)
+;zip_alike_files=iso,docx,xslx

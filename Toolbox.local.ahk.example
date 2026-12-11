@@ -1,0 +1,31 @@
+#Requires AutoHotkey v2.0
+
+; Save as Toolbox.local.ahk beside Toolbox.ahk. Empty entries leave the key unbound.
+for key, folder in Map(
+    '#!D', 'shell:Downloads',  ; Win + Alt + D, Downloads
+    '#!I', '',                ; Win + Alt + I, internal files
+    '#!P', '',                ; Win + Alt + P, projects
+    '#!+', '',                ; Win + Alt + Plus, development
+    '#!-', '',                ; Win + Alt + Minus, inbox
+    '#!.', ''                 ; Win + Alt + Period, accounting
+) {
+    if folder != ''
+        Hotkey(key, ((target, *) => Explorer.navigateFolder(target)).Bind(folder))
+}
+
+; Use executable paths or complete commands with arguments. Quote paths with spaces.
+for key, command in Map(
+    '#F5', '',                ; Win + F5, LibreOffice Writer
+    '#F6', '',                ; Win + F6, LibreOffice Calc
+    '#F7', '',                ; Win + F7, LibreOffice Impress
+    '#F8', '',                ; Win + F8, LibreOffice Draw
+    '#+F5', '',               ; Win + Shift + F5, TextMaker
+    '#+F6', '',               ; Win + Shift + F6, PlanMaker
+    '#+F7', '',               ; Win + Shift + F7, Presentations
+    '#^PrintScreen', '',      ; Win + Ctrl + PrintScreen, screenshot editor
+    '#+X', '',                ; Win + Shift + X, first SSH command
+    '#+^X', ''                ; Win + Ctrl + Shift + X, second SSH command
+) {
+    if command != ''
+        Hotkey(key, ((target, *) => Run(target)).Bind(command))
+}
